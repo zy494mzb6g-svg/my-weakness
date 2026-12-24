@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>My Weakness</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:#08090d;color:#eee;
+ font-family:Georgia,'Times New Roman',serif;
+ display:flex;align-items:center;justify-content:center;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 20%,#34213d55,transparent 45%),
+ radial-gradient(ellipse at 80% 80%,#182b4055,transparent 45%);
+}
+.stars{position:fixed;inset:0;pointer-events:none}
+.star{
+ position:absolute;width:2px;height:2px;border-radius:50%;
+ background:#fff;opacity:.5;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+main{
+ position:relative;width:100%;max-width:440px;
+ min-height:100vh;padding:35px 25px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+}
+.small{
+ color:#a99aaf;font:10px Arial,sans-serif;
+ letter-spacing:5px;text-transform:uppercase;
+}
+h1{
+ font-size:48px;font-weight:400;letter-spacing:2px;
+ margin:25px 0 12px;
+}
+.line{width:45px;height:1px;background:#a88aab;margin:25px auto}
+p{color:#aaa;font:14px/1.9 Arial,sans-serif}
+button{
+ background:transparent;color:#eee;
+ border:1px solid #55485b;padding:16px 28px;
+ font:11px Arial,sans-serif;letter-spacing:3px;
+ text-transform:uppercase;cursor:pointer;
+ transition:.3s;
+}
+button:active{transform:scale(.97)}
+button:hover{background:#302432}
+input{
+ width:100%;padding:17px;text-align:center;
+ background:#11131a;border:1px solid #49404d;
+ color:white;font-size:16px;letter-spacing:5px;
+ outline:none;margin:20px 0;
+}
+input::placeholder{color:#666;font-size:11px;letter-spacing:3px}
+.screen{display:none;width:100%;animation:appear 1s}
+.screen.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.envelope{
+ width:145px;height:100px;margin:35px auto;
+ border:1px solid #a38b9e;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#211c27,#101117);
+}
+.envelope:before{
+ content:"";position:absolute;top:-1px;left:0;
+ width:100%;height:50px;
+ border-bottom:1px solid #a38b9e;
+ clip-path:polygon(0 0,100% 0,50% 100%);
+ background:#29212d;
+}
+.envelope span{font-size:27px;color:#c4a9c7;z-index:1}
+.letter{
+ border:1px solid #493d4d;padding:27px 20px;
+ background:#111119;margin-top:25px;
+}
+.letter h2{font-weight:400;font-size:26px}
+.letter p{white-space:pre-line}
+.footer{
+ position:absolute;bottom:22px;color:#555;
+ font:9px Arial,sans-serif;letter-spacing:3px;
+}
+#error{color:#d99b9b;font-size:12px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main>
+ <section class="screen active" id="welcome">
+  <div class="small">A private experience</div>
+  <h1>My Weakness.</h1>
+  <div class="line"></div>
+  <p>Not everything needs to be said.<br>
+  Some things are meant to be felt.</p>
+  <button onclick="show('lock')">Begin the experience</button>
+ </section>
+
+ <section class="screen" id="lock">
+  <div class="small">A little secret</div>
+  <h1>One question.</h1>
+  <div class="line"></div>
+  <p>There is something waiting for you.<br>
+  But first, you need to know the secret.</p>
+  <input id="password" type="password" placeholder="ENTER THE PASSWORD">
+  <button onclick="checkPassword()">Unlock</button>
+  <div id="error"></div>
+ </section>
+
+ <section class="screen" id="letter">
+  <div class="small">Just for you</div>
+  <h1>For you.</h1>
+  <div class="envelope"><span>✉</span></div>
+  <p>Some words deserve their own moment.</p>
+  <button onclick="show('message')">Open the letter</button>
+ </section>
+
+ <section class="screen" id="message">
+  <div class="small">A message from me</div>
+  <h1>My Weakness.</h1>
+  <div class="line"></div>
+  <div class="letter">
+   <h2>To someone special.</h2>
+   <p id="personalMessage">There are people who make ordinary moments feel different.
+
+And somehow, you became one of them.
+
+I don't know if words can explain everything, but I wanted you to know that you mean more to me than you might think.
+
+This little world was made just for you.</p>
+  </div>
+  <p style="margin-top:30px">With love. Always.</p>
+ </section>
+
+ <div class="footer">A MOMENT THAT BELONGS TO YOU</div>
+</main>
+<script>
+// Change the secret password here:
+const SECRET = "forever";
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function checkPassword(){
+ const value=document.getElementById('password').value;
+ if(value.toLowerCase()===SECRET.toLowerCase()){
+  show('letter');
+  document.getElementById('error').textContent='';
+ }else{
+  document.getElementById('error').textContent='That is not the right secret. Try again.';
+ }
+}
+document.getElementById('password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')checkPassword();
+});
+const stars=document.getElementById('stars');
+for(let i=0;i<65;i++){
+ const s=document.createElement('i');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*3+'s';
+ stars.appendChild(s);
+}
+</script>
+</body>
+</html>

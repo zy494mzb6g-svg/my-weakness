@@ -10,20 +10,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
   color: #f5edf9;
   background:
     radial-gradient(ellipse at 50% 15%, #352047 0%, transparent 48%),
     radial-gradient(ellipse at 80% 85%, #20122e 0%, transparent 40%),
     #090711;
   font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
 }
 
 body::before {
@@ -31,7 +29,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .45;
+  opacity: .5;
   background-image:
     radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
     radial-gradient(1px 1px at 80% 30%, white 99%, transparent),
@@ -43,7 +41,6 @@ body::before {
 }
 
 @keyframes stars {
-  from { transform: translateY(0); }
   to { transform: translateY(-190px); }
 }
 
@@ -52,7 +49,7 @@ body::before {
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  padding: 55px 22px;
+  padding: 45px 20px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -61,7 +58,7 @@ body::before {
 
 .screen.active {
   display: flex;
-  animation: screenIn 1s ease both;
+  animation: screenIn .9s ease both;
 }
 
 @keyframes screenIn {
@@ -70,7 +67,6 @@ body::before {
 }
 
 .brand {
-  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(42px, 12vw, 65px);
   font-weight: 500;
   letter-spacing: 5px;
@@ -108,9 +104,7 @@ body::before {
   margin-bottom: 16px;
 }
 
-.password::placeholder {
-  color: #a994b4;
-}
+.password::placeholder { color: #a994b4; }
 
 .main-button, .back {
   padding: 13px 30px;
@@ -123,11 +117,6 @@ body::before {
   letter-spacing: 1px;
   cursor: pointer;
   box-shadow: 0 0 22px #704a873d;
-  transition: .3s ease;
-}
-
-.main-button:active, .back:active {
-  transform: scale(.96);
 }
 
 .error {
@@ -143,28 +132,25 @@ body::before {
   margin-bottom: 18px;
 }
 
-.envelope {
+/* КОНВЕРТ */
+
+.envelope-scene {
   position: relative;
-  width: 145px;
-  height: 112px;
-  margin: 30px 0;
-  border: 1px solid #c8a8d8;
-  border-radius: 5px;
-  color: #f4e9fa;
-  font-size: 65px;
-  background: linear-gradient(145deg, #76558c, #30203f);
+  width: 230px;
+  height: 190px;
+  margin: 35px auto;
+  perspective: 900px;
+  filter: drop-shadow(0 0 22px #a96bd766);
+}
+
+.envelope {
+  position: absolute;
+  inset: 25px 10px 10px;
+  border: 0;
+  padding: 0;
+  background: transparent;
   cursor: pointer;
-  box-shadow: 0 0 35px #b17bd65c;
   animation: float 3s ease-in-out infinite;
-  transition: transform .4s, box-shadow .4s;
-}
-
-.envelope:hover {
-  box-shadow: 0 0 55px #c18be9a0;
-}
-
-.envelope:active {
-  transform: scale(.94);
 }
 
 @keyframes float {
@@ -172,34 +158,138 @@ body::before {
   50% { transform: translateY(-10px); }
 }
 
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: #5b3d70;
+  border: 1px solid #c9a6dc;
+  border-radius: 5px;
+}
+
+.env-paper {
+  position: absolute;
+  z-index: 2;
+  left: 18%;
+  width: 64%;
+  height: 85%;
+  bottom: 5px;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #fff8ff, #d8c4e5);
+  box-shadow: 0 0 18px #e3b8ff;
+  transform: translateY(0);
+  transition: transform 1s ease, opacity .5s ease;
+}
+
+.env-paper::after {
+  content: "♡";
+  display: block;
+  margin-top: 22px;
+  color: #79518f;
+  font-size: 35px;
+}
+
+.env-front {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(145deg, #79558f, #392548);
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 4px;
+}
+
+.env-flap {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 57%;
+  background: linear-gradient(145deg, #a17bb4, #67477d);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform .9s ease;
+  backface-visibility: hidden;
+}
+
+.env-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 51%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff0ff;
+  background: #a47bb8;
+  border: 1px solid #e5c9f1;
+  box-shadow: 0 0 18px #e2b8f4;
+  transition: opacity .3s ease;
+}
+
+.envelope.opening {
+  animation: none;
+  pointer-events: none;
+}
+
+.envelope.opening .env-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.opening .env-paper {
+  transform: translateY(-115px) scale(1.15);
+  opacity: 0;
+}
+
+.envelope.opening .env-seal {
+  opacity: 0;
+}
+
+.envelope.opening {
+  animation: envelopeAway 1.5s ease forwards;
+}
+
+@keyframes envelopeAway {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  65% { transform: translateY(-35px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(-65px) scale(.75); opacity: 0; }
+}
+
+/* ПИСЬМО */
+
 .note {
   width: min(100%, 590px);
   padding: 30px 24px;
-  border: 1px solid #9b7aaa;
+  border: 1px solid #b18bc4;
   border-radius: 8px;
-  background: linear-gradient(145deg, #21182b, #120e1b);
-  box-shadow: 0 0 45px #a36acb30;
+  background: linear-gradient(145deg, #271b32, #120e1b);
+  box-shadow: 0 0 50px #b47bd65c;
   text-align: left;
   font-size: 19px;
   line-height: 1.65;
   color: #f1e6f4;
-  animation: letterIn 1.4s ease both;
+  animation: letterReveal 1.5s cubic-bezier(.2,.8,.2,1) both;
 }
 
-@keyframes letterIn {
+@keyframes letterReveal {
   0% {
     opacity: 0;
-    transform: translateY(35px) scale(.96);
+    transform: translateY(100px) scale(.65) rotate(-5deg);
+    filter: blur(8px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.02) rotate(1deg);
+    filter: blur(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1) rotate(0);
+    filter: blur(0);
   }
 }
 
-.note p {
-  margin: 0 0 18px;
-}
+.note p { margin: 0 0 18px; }
 
 .signature {
   margin-top: 30px;
@@ -215,124 +305,118 @@ body::before {
 }
 
 @media (max-width: 480px) {
-  .screen {
-    padding: 38px 18px;
-  }
-  .intro {
-    font-size: 21px;
-  }
-  .note {
-    padding: 24px 19px;
-    font-size: 18px;
-  }
+  .screen { padding: 35px 18px; }
+  .intro { font-size: 21px; }
+  .note { padding: 24px 19px; font-size: 18px; }
 }
 </style>
 </head>
 
 <body>
-
 <main>
-  <section class="screen active" id="welcome">
-    <h1 class="brand">My Weakness</h1>
-    <div class="subtitle">— ТОЛЬКО ДЛЯ ТЕБЯ —</div>
 
-    <p class="intro">
-      В этом огромном мире моё сердце выбрало тебя,
-      и мой любимый мир начинается там, где есть ты. ♡
+<section class="screen active" id="welcome">
+  <h1 class="brand">My Weakness</h1>
+  <div class="subtitle">— ТОЛЬКО ДЛЯ ТЕБЯ —</div>
+
+  <p class="intro">
+    В этом огромном мире моё сердце выбрало тебя,
+    и мой любимый мир начинается там, где есть ты. ♡
+  </p>
+
+  <input class="password" id="password" type="password"
+    placeholder="Наш маленький секрет" autocomplete="off">
+
+  <button class="main-button" onclick="checkPassword()">
+    Открыть мой мир
+  </button>
+  <p class="error" id="error"></p>
+</section>
+
+<section class="screen" id="surprise">
+  <div class="script">Для тебя</div>
+  <p class="intro">Нажми на конверт ♡</p>
+
+  <div class="envelope-scene">
+    <button class="envelope" id="envelope" onclick="openLetter()" aria-label="Открыть конверт">
+      <span class="env-back"></span>
+      <span class="env-paper"></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">♡</span>
+    </button>
+  </div>
+
+  <p class="intro">У меня есть кое-что для тебя…</p>
+</section>
+
+<section class="screen" id="letter">
+  <div class="note">
+    <p>Моей любимой Кошке… ❤️</p>
+
+    <p>
+      Знаешь, Кошка, иногда я ловлю себя на мысли,
+      насколько же мне повезло, что в моей жизни появилась именно ты.
     </p>
 
-    <input
-      class="password"
-      id="password"
-      type="password"
-      placeholder="Наш маленький секрет"
-      autocomplete="off"
-    >
+    <p>
+      Твоя улыбка — это вообще отдельная история.
+      В ней есть что-то такое, от чего даже самый обычный день становится лучше.
+      Я мог бы бесконечно смотреть на неё и каждый раз улыбаться в ответ.
+    </p>
 
-    <button class="main-button" onclick="checkPassword()">
-      Открыть мой мир
-    </button>
+    <p>
+      А твой вайб… малыш, ты даже не представляешь,
+      насколько ты особенная. В тебе есть что-то невероятное:
+      твоя энергия, твоя манера общаться, твои эмоции,
+      твоя непосредственность. Ты умеешь притягивать к себе
+      так, как не умеет никто другой. Просто будь собой —
+      именно такая ты мне и нравишься.
+    </p>
 
-    <p class="error" id="error"></p>
-  </section>
+    <p>
+      Да, между нами есть расстояние, но знаешь что?
+      Для меня это всего лишь цифра на карте.
+      Оно не измеряет мои чувства, не уменьшает моё желание
+      видеть твою улыбку и не мешает мне дарить тебе невероятные эмоции.
+    </p>
 
-  <section class="screen" id="surprise">
-    <div class="script">Для тебя</div>
-    <p class="intro">Нажми на конверт ♡</p>
+    <p>
+      Я хочу, чтобы даже через экран ты чувствовала мою заботу,
+      улыбалась из-за моих сообщений, смеялась над моими глупостями
+      и знала, что где-то есть человек, которому безумно нравится
+      делать тебя счастливой.
+    </p>
 
-    <button class="envelope" onclick="openLetter()" aria-label="Открыть письмо">
-      ✉
-    </button>
+    <p>
+      Мне не нужно находиться рядом каждую секунду,
+      чтобы напоминать тебе, какая ты прекрасная.
+      Я хочу доказывать это поступками, словами,
+      вниманием и маленькими неожиданностями.
+    </p>
 
-    <p class="intro">У меня есть кое-что для тебя…</p>
-  </section>
+    <p>
+      И если однажды ты спросишь меня, почему именно ты,
+      я, наверное, просто улыбнусь.
+      Потому что некоторые вещи невозможно объяснить —
+      их можно только чувствовать.
+    </p>
 
-  <section class="screen" id="letter">
-    <div class="note">
-      <p>Моей любимой Кошке… ❤️</p>
+    <p>
+      <strong>
+        Ты моя любимая Манюня.
+        И я очень хочу, чтобы у тебя было как можно больше поводов улыбаться.
+      </strong>
+    </p>
 
-      <p>
-        Знаешь, Кошка, иногда я ловлю себя на мысли,
-        насколько же мне повезло, что в моей жизни появилась именно ты.
-      </p>
+    <div class="signature">Твой кот. 🖤</div>
+  </div>
 
-      <p>
-        Твоя улыбка — это вообще отдельная история.
-        В ней есть что-то такое, от чего даже самый обычный день становится лучше.
-        Я мог бы бесконечно смотреть на неё и каждый раз улыбаться в ответ.
-      </p>
+  <button class="back" onclick="showScreen('surprise')">
+    Вернуться назад
+  </button>
+</section>
 
-      <p>
-        А твой вайб… малыш, ты даже не представляешь,
-        насколько ты особенная. В тебе есть что-то невероятное:
-        твоя энергия, твоя манера общаться, твои эмоции,
-        твоя непосредственность. Ты умеешь притягивать к себе
-        так, как не умеет никто другой. Просто будь собой —
-        именно такая ты мне и нравишься.
-      </p>
-
-      <p>
-        Да, между нами есть расстояние, но знаешь что?
-        Для меня это всего лишь цифра на карте.
-        Оно не измеряет мои чувства, не уменьшает моё желание
-        видеть твою улыбку и не мешает мне дарить тебе невероятные эмоции.
-      </p>
-
-      <p>
-        Я хочу, чтобы даже через экран ты чувствовала мою заботу,
-        улыбалась из-за моих сообщений, смеялась над моими глупостями
-        и знала, что где-то есть человек, которому безумно нравится
-        делать тебя счастливой.
-      </p>
-
-      <p>
-        Мне не нужно находиться рядом каждую секунду,
-        чтобы напоминать тебе, какая ты прекрасная.
-        Я хочу доказывать это поступками, словами,
-        вниманием и маленькими неожиданностями.
-      </p>
-
-      <p>
-        И если однажды ты спросишь меня, почему именно ты,
-        я, наверное, просто улыбнусь.
-        Потому что некоторые вещи невозможно объяснить —
-        их можно только чувствовать.
-      </p>
-
-      <p>
-        <strong>
-          Ты моя любимая Манюня.
-          И я очень хочу, чтобы у тебя было как можно больше поводов улыбаться.
-        </strong>
-      </p>
-
-      <div class="signature">Твой кот. 🖤</div>
-    </div>
-
-    <button class="back" onclick="showScreen('surprise')">
-      Вернуться назад
-    </button>
-  </section>
 </main>
 
 <script>
@@ -365,13 +449,19 @@ function checkPassword() {
 }
 
 function openLetter() {
-  showScreen('letter');
+  const envelope = document.getElementById('envelope');
+
+  if (envelope.classList.contains('opening')) return;
+
+  envelope.classList.add('opening');
+
+  setTimeout(() => {
+    showScreen('letter');
+  }, 1450);
 }
 
 document.getElementById('password').addEventListener('keydown', event => {
-  if (event.key === 'Enter') {
-    checkPassword();
-  }
+  if (event.key === 'Enter') checkPassword();
 });
 </script>
 

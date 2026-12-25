@@ -177,5 +177,42 @@ document.getElementById('pass').addEventListener('keydown',function(e){
  if(e.key==='Enter')checkPassword();
 });
 </script>
+ <div id="musicPlayer" style="
+position:fixed;
+bottom:22px;
+right:18px;
+z-index:9999;
+background:linear-gradient(135deg,#392847,#17101f);
+border:1px solid #b99acb;
+border-radius:30px;
+padding:10px 17px;
+box-shadow:0 0 25px #b98cdb55;
+">
+<button id="musicButton" onclick="toggleMusic()" style="margin:0;padding:8px 14px">
+♫ Включить нашу песню
+</button>
+</div>
+
+<audio id="ourMusic" preload="none">
+<source src="Баста%20-%20Любовь%20без%20памяти.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function toggleMusic(){
+ const music=document.getElementById('ourMusic');
+ const button=document.getElementById('musicButton');
+
+ if(music.paused){
+  music.play().then(()=>{
+   button.textContent='Ⅱ Пауза';
+  }).catch(()=>{
+   button.textContent='♫ Нажми ещё раз';
+  });
+ }else{
+  music.pause();
+  button.textContent='♫ Включить нашу песню';
+ }
+}
+</script>
 </body>
 </html>

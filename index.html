@@ -4,173 +4,336 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090d">
-<title>My Weakness</title>
+<meta name="theme-color" content="#08050e">
+<title>My Weakness — Только для тебя</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- background:#08090d;color:#eee;
- font-family:Georgia,'Times New Roman',serif;
- display:flex;align-items:center;justify-content:center;
- overflow-x:hidden;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f2eafa;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 35%, #28113c 0%, transparent 48%),
+    radial-gradient(ellipse at 10% 75%, #24103a 0%, transparent 40%),
+    linear-gradient(160deg, #05040a, #100819 55%, #05040a);
+  overflow-x: hidden;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:
- radial-gradient(ellipse at 20% 20%,#34213d55,transparent 45%),
- radial-gradient(ellipse at 80% 80%,#182b4055,transparent 45%);
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
 }
-.stars{position:fixed;inset:0;pointer-events:none}
-.star{
- position:absolute;width:2px;height:2px;border-radius:50%;
- background:#fff;opacity:.5;
- animation:twinkle 3s infinite alternate;
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 9px 2px #c58aff;
+  animation: twinkle 3s infinite ease-in-out;
 }
-@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
-main{
- position:relative;width:100%;max-width:440px;
- min-height:100vh;padding:35px 25px;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;
+
+@keyframes twinkle {
+  0%,100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.5); }
 }
-.small{
- color:#a99aaf;font:10px Arial,sans-serif;
- letter-spacing:5px;text-transform:uppercase;
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 65px 24px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
-h1{
- font-size:48px;font-weight:400;letter-spacing:2px;
- margin:25px 0 12px;
+
+.symbol {
+  font-size: 68px;
+  color: #d9b4ff;
+  text-shadow: 0 0 25px #a64cff;
+  animation: float 5s ease-in-out infinite;
 }
-.line{width:45px;height:1px;background:#a88aab;margin:25px auto}
-p{color:#aaa;font:14px/1.9 Arial,sans-serif}
-button{
- background:transparent;color:#eee;
- border:1px solid #55485b;padding:16px 28px;
- font:11px Arial,sans-serif;letter-spacing:3px;
- text-transform:uppercase;cursor:pointer;
- transition:.3s;
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
-button:active{transform:scale(.97)}
-button:hover{background:#302432}
-input{
- width:100%;padding:17px;text-align:center;
- background:#11131a;border:1px solid #49404d;
- color:white;font-size:16px;letter-spacing:5px;
- outline:none;margin:20px 0;
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(58px, 13vw, 88px);
+  font-weight: 400;
+  margin: 8px 0 0;
+  line-height: 1.1;
+  background: linear-gradient(120deg, #fff, #c5a0ed, #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px #a65be8);
 }
-input::placeholder{color:#666;font-size:11px;letter-spacing:3px}
-.screen{display:none;width:100%;animation:appear 1s}
-.screen.active{display:block}
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
+
+.subtitle {
+  letter-spacing: 6px;
+  font-size: 12px;
+  color: #c6a7df;
+  margin-top: 15px;
 }
-.envelope{
- width:145px;height:100px;margin:35px auto;
- border:1px solid #a38b9e;position:relative;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#211c27,#101117);
+
+.line {
+  width: 75%;
+  height: 1px;
+  margin: 28px 0;
+  background: linear-gradient(90deg, transparent, #c58aff, transparent);
+  box-shadow: 0 0 12px #a64cff;
 }
-.envelope:before{
- content:"";position:absolute;top:-1px;left:0;
- width:100%;height:50px;
- border-bottom:1px solid #a38b9e;
- clip-path:polygon(0 0,100% 0,50% 100%);
- background:#29212d;
+
+.intro {
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1.5;
+  color: #e6d7f4;
+  margin: 0 0 34px;
 }
-.envelope span{font-size:27px;color:#c4a9c7;z-index:1}
-.letter{
- border:1px solid #493d4d;padding:27px 20px;
- background:#111119;margin-top:25px;
+
+.input-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px 9px 20px;
+  border: 1px solid #9f6bc4;
+  border-radius: 60px;
+  background: #160d21bb;
+  box-shadow: 0 0 25px #8b38bd44, inset 0 0 18px #a64cff15;
 }
-.letter h2{font-weight:400;font-size:26px}
-.letter p{white-space:pre-line}
-.footer{
- position:absolute;bottom:22px;color:#555;
- font:9px Arial,sans-serif;letter-spacing:3px;
+
+input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  font-family: inherit;
+  font-size: 20px;
+  padding: 12px 0;
 }
-#error{color:#d99b9b;font-size:12px;min-height:20px}
+
+input::placeholder { color: #a894b6; }
+
+button {
+  cursor: pointer;
+  border: 1px solid #d6b4fa;
+  color: white;
+  background: linear-gradient(145deg, #a65bd8, #552477);
+  box-shadow: 0 0 20px #a64cff88;
+  transition: .3s;
+}
+
+button:active { transform: scale(.94); }
+
+.enter {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.message {
+  min-height: 25px;
+  color: #e6a7d5;
+  font-size: 17px;
+  margin-top: 14px;
+}
+
+.bottom {
+  margin-top: auto;
+  padding-top: 55px;
+  font-size: 23px;
+  font-style: italic;
+  color: #d9b4ed;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  animation: appear 1.2s ease both;
+}
+
+.screen.active { display: flex; flex-direction: column; align-items: center; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.envelope {
+  font-size: 100px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 30px 0;
+  animation: float 4s infinite;
+  filter: drop-shadow(0 0 20px #bd79ff);
+}
+
+.envelope:hover { transform: scale(1.08); }
+
+.note {
+  font-size: 23px;
+  line-height: 1.65;
+  color: #eadcf6;
+  background: #160d21aa;
+  border: 1px solid #8e5bb0;
+  border-radius: 22px;
+  padding: 25px 22px;
+  box-shadow: 0 0 35px #8d40bd33;
+  text-align: left;
+}
+
+.note p { margin: 0 0 16px; }
+.signature {
+  text-align: right;
+  font-family: 'Great Vibes', cursive;
+  font-size: 37px;
+  color: #d9b4ff;
+}
+
+.back {
+  margin-top: 28px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 18px;
+}
+
+@media (max-height: 700px) {
+  main { padding-top: 30px; }
+  .symbol { font-size: 48px; }
+  .line { margin: 18px 0; }
+  .bottom { padding-top: 25px; }
+}
 </style>
 </head>
+
 <body>
-<div class="stars" id="stars"></div>
+<div id="stars"></div>
+
 <main>
- <section class="screen active" id="welcome">
-  <div class="small">A private experience</div>
-  <h1>My Weakness.</h1>
-  <div class="line"></div>
-  <p>Not everything needs to be said.<br>
-  Some things are meant to be felt.</p>
-  <button onclick="show('lock')">Begin the experience</button>
- </section>
+  <section id="welcome" class="screen active">
+    <div class="symbol">♡</div>
+    <h1>My Weakness</h1>
+    <div class="subtitle">— ТОЛЬКО ДЛЯ ТЕБЯ —</div>
+    <div class="line"></div>
 
- <section class="screen" id="lock">
-  <div class="small">A little secret</div>
-  <h1>One question.</h1>
-  <div class="line"></div>
-  <p>There is something waiting for you.<br>
-  But first, you need to know the secret.</p>
-  <input id="password" type="password" placeholder="ENTER THE PASSWORD">
-  <button onclick="checkPassword()">Unlock</button>
-  <div id="error"></div>
- </section>
+   <p class="intro">
+  В этом огромном мире моё сердце выбрало тебя,
+  и мой любимый мир начинается там, где есть ты. ♡
+</p>
 
- <section class="screen" id="letter">
-  <div class="small">Just for you</div>
-  <h1>For you.</h1>
-  <div class="envelope"><span>✉</span></div>
-  <p>Some words deserve their own moment.</p>
-  <button onclick="show('message')">Open the letter</button>
- </section>
+    <div class="input-wrap">
+      <span>♙</span>
+      <input id="password" type="password"
+        placeholder="Введите пароль..." autocomplete="off">
+      <button class="enter" onclick="unlock()">→</button>
+    </div>
 
- <section class="screen" id="message">
-  <div class="small">A message from me</div>
-  <h1>My Weakness.</h1>
-  <div class="line"></div>
-  <div class="letter">
-   <h2>To someone special.</h2>
-   <p id="personalMessage">There are people who make ordinary moments feel different.
+    <div id="message" class="message"></div>
+    <div class="bottom">Навсегда. ♡</div>
+  </section>
 
-And somehow, you became one of them.
+  <section id="surprise" class="screen">
+    <div class="symbol">✧</div>
+    <h1>Для тебя</h1>
+    <div class="subtitle">ОДНО МАЛЕНЬКОЕ ПРИЗНАНИЕ</div>
+    <div class="line"></div>
+    <p class="intro">Здесь есть кое-что, что я хочу тебе сказать...</p>
+    <button class="envelope" onclick="openLetter()">✉</button>
+    <p class="intro">Нажми на конверт ♡</p>
+  </section>
 
-I don't know if words can explain everything, but I wanted you to know that you mean more to me than you might think.
+  <section id="letter" class="screen">
+    <div class="symbol">♡</div>
+    <h1>Моей любимой</h1>
+    <div class="line"></div>
 
-This little world was made just for you.</p>
-  </div>
-  <p style="margin-top:30px">With love. Always.</p>
- </section>
+    <div class="note">
+      <p>Моя любимая,</p>
+      <p>
+        Я хотел создать для тебя нечто особенное.
+        Маленький мир, в котором каждая деталь
+        напоминает о том, насколько ты дорога мне.
+      </p>
+      <p>
+        Иногда самые важные чувства сложно
+        выразить словами. Но я хочу, чтобы ты
+        всегда помнила: ты занимаешь особенное
+        место в моём сердце.
+      </p>
+      <p>Спасибо, что ты есть в моей жизни. ♡</p>
+      <div class="signature">Твой навсегда...</div>
+    </div>
 
- <div class="footer">A MOMENT THAT BELONGS TO YOU</div>
+    <button class="back" onclick="showScreen('surprise')">
+      Вернуться назад
+    </button>
+  </section>
 </main>
-<script>
-// Change the secret password here:
-const SECRET = "forever";
 
-function show(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+<script>
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 90; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  star.style.animationDuration = (2 + Math.random() * 4) + 's';
+  stars.appendChild(star);
 }
-function checkPassword(){
- const value=document.getElementById('password').value;
- if(value.toLowerCase()===SECRET.toLowerCase()){
-  show('letter');
-  document.getElementById('error').textContent='';
- }else{
-  document.getElementById('error').textContent='That is not the right secret. Try again.';
- }
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
 }
-document.getElementById('password').addEventListener('keydown',e=>{
- if(e.key==='Enter')checkPassword();
+
+function unlock() {
+  const password = document.getElementById('password').value;
+  const message = document.getElementById('message');
+
+  if (password === 'forever') {
+    message.textContent = '';
+    showScreen('surprise');
+  } else {
+    message.textContent = 'Попробуй ещё раз, любимая ♡';
+  }
+}
+
+document.getElementById('password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') unlock();
 });
-const stars=document.getElementById('stars');
-for(let i=0;i<65;i++){
- const s=document.createElement('i');
- s.className='star';
- s.style.left=Math.random()*100+'%';
- s.style.top=Math.random()*100+'%';
- s.style.animationDelay=Math.random()*3+'s';
- stars.appendChild(s);
+
+function openLetter() {
+  showScreen('letter');
 }
 </script>
 </body>

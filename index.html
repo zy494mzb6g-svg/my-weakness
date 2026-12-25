@@ -4,334 +4,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08050e">
-<title>My Weakness — Только для тебя</title>
+<meta name="theme-color" content="#090711">
+<title>My Weakness</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap');
-
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  color: #f2eafa;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  background:
-    radial-gradient(ellipse at 50% 35%, #28113c 0%, transparent 48%),
-    radial-gradient(ellipse at 10% 75%, #24103a 0%, transparent 40%),
-    linear-gradient(160deg, #05040a, #100819 55%, #05040a);
   overflow-x: hidden;
+  color: #f5edf9;
+  background:
+    radial-gradient(ellipse at 50% 15%, #352047 0%, transparent 48%),
+    radial-gradient(ellipse at 80% 85%, #20122e 0%, transparent 40%),
+    #090711;
+  font-family: 'Cormorant Garamond', serif;
 }
 
-#stars {
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+  opacity: .45;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(1px 1px at 80% 30%, white 99%, transparent),
+    radial-gradient(2px 2px at 45% 75%, white 99%, transparent),
+    radial-gradient(1px 1px at 70% 90%, white 99%, transparent),
+    radial-gradient(1px 1px at 25% 55%, white 99%, transparent);
+  background-size: 190px 190px;
+  animation: stars 18s linear infinite;
 }
 
-.star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 9px 2px #c58aff;
-  animation: twinkle 3s infinite ease-in-out;
-}
-
-@keyframes twinkle {
-  0%,100% { opacity: .2; transform: scale(.7); }
-  50% { opacity: 1; transform: scale(1.5); }
-}
-
-main {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  width: 100%;
-  max-width: 650px;
-  margin: auto;
-  padding: 65px 24px 35px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.symbol {
-  font-size: 68px;
-  color: #d9b4ff;
-  text-shadow: 0 0 25px #a64cff;
-  animation: float 5s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(58px, 13vw, 88px);
-  font-weight: 400;
-  margin: 8px 0 0;
-  line-height: 1.1;
-  background: linear-gradient(120deg, #fff, #c5a0ed, #fff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 14px #a65be8);
-}
-
-.subtitle {
-  letter-spacing: 6px;
-  font-size: 12px;
-  color: #c6a7df;
-  margin-top: 15px;
-}
-
-.line {
-  width: 75%;
-  height: 1px;
-  margin: 28px 0;
-  background: linear-gradient(90deg, transparent, #c58aff, transparent);
-  box-shadow: 0 0 12px #a64cff;
-}
-
-.intro {
-  font-size: 25px;
-  font-style: italic;
-  line-height: 1.5;
-  color: #e6d7f4;
-  margin: 0 0 34px;
-}
-
-.input-wrap {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px 9px 20px;
-  border: 1px solid #9f6bc4;
-  border-radius: 60px;
-  background: #160d21bb;
-  box-shadow: 0 0 25px #8b38bd44, inset 0 0 18px #a64cff15;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  background: transparent;
-  border: 0;
-  outline: 0;
-  color: white;
-  font-family: inherit;
-  font-size: 20px;
-  padding: 12px 0;
-}
-
-input::placeholder { color: #a894b6; }
-
-button {
-  cursor: pointer;
-  border: 1px solid #d6b4fa;
-  color: white;
-  background: linear-gradient(145deg, #a65bd8, #552477);
-  box-shadow: 0 0 20px #a64cff88;
-  transition: .3s;
-}
-
-button:active { transform: scale(.94); }
-
-.enter {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  font-size: 25px;
-}
-
-.message {
-  min-height: 25px;
-  color: #e6a7d5;
-  font-size: 17px;
-  margin-top: 14px;
-}
-
-.bottom {
-  margin-top: auto;
-  padding-top: 55px;
-  font-size: 23px;
-  font-style: italic;
-  color: #d9b4ed;
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-190px); }
 }
 
 .screen {
   display: none;
-  width: 100%;
-  animation: appear 1.2s ease both;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 55px 22px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
 }
 
-.screen.active { display: flex; flex-direction: column; align-items: center; }
+.screen.active {
+  display: flex;
+  animation: screenIn 1s ease both;
+}
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.envelope {
-  font-size: 100px;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  margin: 30px 0;
-  animation: float 4s infinite;
-  filter: drop-shadow(0 0 20px #bd79ff);
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 12vw, 65px);
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: #f2e9f5;
+  text-shadow: 0 0 28px #b58bd4;
+  margin: 0 0 8px;
 }
 
-.envelope:hover { transform: scale(1.08); }
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #c9a9dc;
+  margin-bottom: 35px;
+}
+
+.intro {
+  max-width: 440px;
+  font-size: 23px;
+  line-height: 1.55;
+  color: #e9ddeb;
+  margin: 0 auto 32px;
+}
+
+.password {
+  width: min(100%, 310px);
+  padding: 15px 18px;
+  border: 1px solid #8e6da5;
+  border-radius: 30px;
+  background: #171020;
+  color: white;
+  text-align: center;
+  font-family: inherit;
+  font-size: 19px;
+  outline: none;
+  margin-bottom: 16px;
+}
+
+.password::placeholder {
+  color: #a994b4;
+}
+
+.main-button, .back {
+  padding: 13px 30px;
+  border: 1px solid #b99acb;
+  border-radius: 30px;
+  color: #f7effb;
+  background: linear-gradient(135deg, #60416f, #291b39);
+  font-family: inherit;
+  font-size: 19px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 22px #704a873d;
+  transition: .3s ease;
+}
+
+.main-button:active, .back:active {
+  transform: scale(.96);
+}
+
+.error {
+  min-height: 24px;
+  color: #e5b6cf;
+  font-size: 16px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  color: #e5c9f1;
+  margin-bottom: 18px;
+}
+
+.envelope {
+  position: relative;
+  width: 145px;
+  height: 112px;
+  margin: 30px 0;
+  border: 1px solid #c8a8d8;
+  border-radius: 5px;
+  color: #f4e9fa;
+  font-size: 65px;
+  background: linear-gradient(145deg, #76558c, #30203f);
+  cursor: pointer;
+  box-shadow: 0 0 35px #b17bd65c;
+  animation: float 3s ease-in-out infinite;
+  transition: transform .4s, box-shadow .4s;
+}
+
+.envelope:hover {
+  box-shadow: 0 0 55px #c18be9a0;
+}
+
+.envelope:active {
+  transform: scale(.94);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
 
 .note {
-  font-size: 23px;
-  line-height: 1.65;
-  color: #eadcf6;
-  background: #160d21aa;
-  border: 1px solid #8e5bb0;
-  border-radius: 22px;
-  padding: 25px 22px;
-  box-shadow: 0 0 35px #8d40bd33;
+  width: min(100%, 590px);
+  padding: 30px 24px;
+  border: 1px solid #9b7aaa;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #21182b, #120e1b);
+  box-shadow: 0 0 45px #a36acb30;
   text-align: left;
+  font-size: 19px;
+  line-height: 1.65;
+  color: #f1e6f4;
+  animation: letterIn 1.4s ease both;
 }
 
-.note p { margin: 0 0 16px; }
+@keyframes letterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.note p {
+  margin: 0 0 18px;
+}
+
 .signature {
+  margin-top: 30px;
   text-align: right;
   font-family: 'Great Vibes', cursive;
   font-size: 37px;
-  color: #d9b4ff;
+  color: #e2b9f4;
 }
 
 .back {
-  margin-top: 28px;
-  padding: 12px 25px;
-  border-radius: 30px;
-  font-family: inherit;
-  font-size: 18px;
+  margin-top: 25px;
+  font-size: 17px;
 }
 
-@media (max-height: 700px) {
-  main { padding-top: 30px; }
-  .symbol { font-size: 48px; }
-  .line { margin: 18px 0; }
-  .bottom { padding-top: 25px; }
+@media (max-width: 480px) {
+  .screen {
+    padding: 38px 18px;
+  }
+  .intro {
+    font-size: 21px;
+  }
+  .note {
+    padding: 24px 19px;
+    font-size: 18px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div id="stars"></div>
 
 <main>
-  <section id="welcome" class="screen active">
-    <div class="symbol">♡</div>
-    <h1>My Weakness</h1>
+  <section class="screen active" id="welcome">
+    <h1 class="brand">My Weakness</h1>
     <div class="subtitle">— ТОЛЬКО ДЛЯ ТЕБЯ —</div>
-    <div class="line"></div>
 
-   <p class="intro">
-  В этом огромном мире моё сердце выбрало тебя,
-  и мой любимый мир начинается там, где есть ты. ♡
-</p>
+    <p class="intro">
+      В этом огромном мире моё сердце выбрало тебя,
+      и мой любимый мир начинается там, где есть ты. ♡
+    </p>
 
-    <div class="input-wrap">
-      <span>♙</span>
-      <input id="password" type="password"
-        placeholder="Введите пароль..." autocomplete="off">
-      <button class="enter" onclick="unlock()">→</button>
-    </div>
+    <input
+      class="password"
+      id="password"
+      type="password"
+      placeholder="Наш маленький секрет"
+      autocomplete="off"
+    >
 
-    <div id="message" class="message"></div>
-    <div class="bottom">Навсегда. ♡</div>
+    <button class="main-button" onclick="checkPassword()">
+      Открыть мой мир
+    </button>
+
+    <p class="error" id="error"></p>
   </section>
 
-  <section id="surprise" class="screen">
-    <div class="symbol">✧</div>
-    <h1>Для тебя</h1>
-    <div class="subtitle">ОДНО МАЛЕНЬКОЕ ПРИЗНАНИЕ</div>
-    <div class="line"></div>
-    <p class="intro">Здесь есть кое-что, что я хочу тебе сказать...</p>
-    <button class="envelope" onclick="openLetter()">✉</button>
+  <section class="screen" id="surprise">
+    <div class="script">Для тебя</div>
     <p class="intro">Нажми на конверт ♡</p>
+
+    <button class="envelope" onclick="openLetter()" aria-label="Открыть письмо">
+      ✉
+    </button>
+
+    <p class="intro">У меня есть кое-что для тебя…</p>
   </section>
 
-  <section id="letter" class="screen">
-    <div class="symbol">♡</div>
-    <h1>Моей любимой</h1>
-    <div class="line"></div>
+  <section class="screen" id="letter">
+    <div class="note">
+      <p>Моей любимой Кошке… ❤️</p>
 
-<div class="note">
-  <p>Моей любимой Кошке… ❤️</p>
+      <p>
+        Знаешь, Кошка, иногда я ловлю себя на мысли,
+        насколько же мне повезло, что в моей жизни появилась именно ты.
+      </p>
 
-  <p>
-    Знаешь, Кошка, иногда я ловлю себя на мысли,
-    насколько же мне повезло, что в моей жизни появилась именно ты.
-  </p>
+      <p>
+        Твоя улыбка — это вообще отдельная история.
+        В ней есть что-то такое, от чего даже самый обычный день становится лучше.
+        Я мог бы бесконечно смотреть на неё и каждый раз улыбаться в ответ.
+      </p>
 
-  <p>
-    Твоя улыбка — это вообще отдельная история.
-    В ней есть что-то такое, от чего даже самый обычный день становится лучше.
-    Я мог бы бесконечно смотреть на неё и каждый раз улыбаться в ответ.
-  </p>
+      <p>
+        А твой вайб… малыш, ты даже не представляешь,
+        насколько ты особенная. В тебе есть что-то невероятное:
+        твоя энергия, твоя манера общаться, твои эмоции,
+        твоя непосредственность. Ты умеешь притягивать к себе
+        так, как не умеет никто другой. Просто будь собой —
+        именно такая ты мне и нравишься.
+      </p>
 
-  <p>
-    А твой вайб… малыш, ты даже не представляешь,
-    насколько ты особенная. В тебе есть что-то невероятное:
-    твоя энергия, твоя манера общаться, твои эмоции,
-    твоя непосредственность. Ты умеешь притягивать к себе
-    так, как не умеет никто другой. Просто будь собой —
-    именно такая ты мне и нравишься.
-  </p>
+      <p>
+        Да, между нами есть расстояние, но знаешь что?
+        Для меня это всего лишь цифра на карте.
+        Оно не измеряет мои чувства, не уменьшает моё желание
+        видеть твою улыбку и не мешает мне дарить тебе невероятные эмоции.
+      </p>
 
-  <p>
-    Да, между нами есть расстояние, но знаешь что?
-    Для меня это всего лишь цифра на карте.
-    Оно не измеряет мои чувства, не уменьшает моё желание
-    видеть твою улыбку и не мешает мне дарить тебе невероятные эмоции.
-  </p>
+      <p>
+        Я хочу, чтобы даже через экран ты чувствовала мою заботу,
+        улыбалась из-за моих сообщений, смеялась над моими глупостями
+        и знала, что где-то есть человек, которому безумно нравится
+        делать тебя счастливой.
+      </p>
 
-  <p>
-    Я хочу, чтобы даже через экран ты чувствовала мою заботу,
-    улыбалась из-за моих сообщений, смеялась над моими глупостями
-    и знала, что где-то есть человек, которому безумно нравится
-    делать тебя счастливой.
-  </p>
+      <p>
+        Мне не нужно находиться рядом каждую секунду,
+        чтобы напоминать тебе, какая ты прекрасная.
+        Я хочу доказывать это поступками, словами,
+        вниманием и маленькими неожиданностями.
+      </p>
 
-  <p>
-    Мне не нужно находиться рядом каждую секунду,
-    чтобы напоминать тебе, какая ты прекрасная.
-    Я хочу доказывать это поступками, словами,
-    вниманием и маленькими неожиданностями.
-  </p>
+      <p>
+        И если однажды ты спросишь меня, почему именно ты,
+        я, наверное, просто улыбнусь.
+        Потому что некоторые вещи невозможно объяснить —
+        их можно только чувствовать.
+      </p>
 
-  <p>
-    И если однажды ты спросишь меня, почему именно ты,
-    я, наверное, просто улыбнусь.
-    Потому что некоторые вещи невозможно объяснить —
-    их можно только чувствовать.
-  </p>
+      <p>
+        <strong>
+          Ты моя любимая Манюня.
+          И я очень хочу, чтобы у тебя было как можно больше поводов улыбаться.
+        </strong>
+      </p>
 
-  <p>
-    <strong>
-      Ты моя любимая Манюня.
-      И я очень хочу, чтобы у тебя было как можно больше поводов улыбаться.
-    </strong>
-  </p>
-
-  <div class="signature">Твой кот. 🖤</div>
-</div>
+      <div class="signature">Твой кот. 🖤</div>
+    </div>
 
     <button class="back" onclick="showScreen('surprise')">
       Вернуться назад
@@ -340,45 +336,44 @@ button:active { transform: scale(.94); }
 </main>
 
 <script>
-const stars = document.getElementById('stars');
+const tg = window.Telegram && window.Telegram.WebApp;
 
-for (let i = 0; i < 90; i++) {
-  const star = document.createElement('div');
-  star.className = 'star';
-  star.style.left = Math.random() * 100 + '%';
-  star.style.top = Math.random() * 100 + '%';
-  star.style.animationDelay = Math.random() * 4 + 's';
-  star.style.animationDuration = (2 + Math.random() * 4) + 's';
-  stars.appendChild(star);
+if (tg) {
+  tg.ready();
+  tg.expand();
 }
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(screen => {
     screen.classList.remove('active');
   });
+
   document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function unlock() {
-  const password = document.getElementById('password').value;
-  const message = document.getElementById('message');
+function checkPassword() {
+  const entered = document.getElementById('password').value;
+  const error = document.getElementById('error');
 
-  if (password === 'forever') {
-    message.textContent = '';
+  if (entered === 'forever') {
+    error.textContent = '';
     showScreen('surprise');
   } else {
-    message.textContent = 'Попробуй ещё раз, любимая ♡';
+    error.textContent = 'Кажется, это не наш секрет ♡';
   }
 }
-
-document.getElementById('password').addEventListener('keydown', e => {
-  if (e.key === 'Enter') unlock();
-});
 
 function openLetter() {
   showScreen('letter');
 }
+
+document.getElementById('password').addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    checkPassword();
+  }
+});
 </script>
+
 </body>
 </html>

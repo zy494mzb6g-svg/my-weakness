@@ -49,7 +49,7 @@ body::before {
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  padding: 45px 20px;
+  padding: 45px 20px 90px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -107,7 +107,7 @@ body::before {
 .password::placeholder { color: #a994b4; }
 
 .main-button, .back {
-  padding: 13px 30px;
+  padding: 13px 25px;
   border: 1px solid #b99acb;
   border-radius: 30px;
   color: #f7effb;
@@ -117,6 +117,7 @@ body::before {
   letter-spacing: 1px;
   cursor: pointer;
   box-shadow: 0 0 22px #704a873d;
+  margin: 8px;
 }
 
 .error {
@@ -130,6 +131,40 @@ body::before {
   font-size: 48px;
   color: #e5c9f1;
   margin-bottom: 18px;
+}
+
+/* СЧЁТЧИК */
+
+.counter {
+  width: min(100%, 330px);
+  padding: 20px;
+  margin: 5px auto 28px;
+  border: 1px solid #9270a8;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #291b36, #130e1c);
+  box-shadow: 0 0 28px #a879c333;
+}
+
+.counter-number {
+  display: block;
+  font-size: 48px;
+  line-height: 1.1;
+  color: #efdafa;
+  text-shadow: 0 0 20px #c58bff88;
+}
+
+.counter-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 23px;
+  color: #e8d6f0;
+}
+
+.counter-date {
+  display: block;
+  margin-top: 5px;
+  color: #bda3ca;
+  font-size: 15px;
 }
 
 /* КОНВЕРТ */
@@ -176,7 +211,6 @@ body::before {
   border-radius: 4px;
   z-index: 2;
   box-shadow: 0 0 25px #e6c8ff99,0 0 55px #c69bea66;
-  transition: box-shadow .8s ease;
 }
 
 .env-paper::after {
@@ -189,23 +223,13 @@ body::before {
 }
 
 .envelope.opening .env-paper {
-  box-shadow: 0 0 45px #f4dcff,0 0 100px #c58bff;
   animation: paperFly 1.5s ease forwards;
 }
 
 @keyframes paperFly {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-  65% {
-    transform: translateY(-115px) scale(1.35);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-180px) scale(1.5);
-    opacity: 0;
-  }
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  65% { transform: translateY(-115px) scale(1.35); opacity: 1; }
+  100% { transform: translateY(-180px) scale(1.5); opacity: 0; }
 }
 
 .env-front {
@@ -256,9 +280,7 @@ body::before {
   transform: rotateX(180deg);
 }
 
-.envelope.opening .env-seal {
-  opacity: 0;
-}
+.envelope.opening .env-seal { opacity: 0; }
 
 @keyframes envelopeAway {
   0% { transform: translateY(0) scale(1); opacity: 1; }
@@ -313,12 +335,72 @@ body::before {
   color: #e2b9f4;
 }
 
-.back {
-  margin-top: 25px;
-  font-size: 17px;
+/* СЕКРЕТНЫЕ ПОСЛАНИЯ */
+
+.secret-message {
+  display: none;
+  width: min(100%, 480px);
+  padding: 22px;
+  margin: 15px auto;
+  border: 1px solid #a783bc;
+  border-radius: 10px;
+  background: #21172c;
+  color: #f0e2f6;
+  font-size: 22px;
+  line-height: 1.5;
+  box-shadow: 0 0 28px #a879c344;
 }
 
-/* МУЗЫКАЛЬНАЯ КНОПКА */
+.secret-message.visible {
+  display: block;
+  animation: screenIn .8s ease both;
+}
+
+/* ФИНАЛЬНЫЙ ЭКРАН */
+
+.final-card {
+  width: min(100%, 540px);
+  padding: 25px 20px;
+  border: 1px solid #b18bc4;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #271b32, #120e1b);
+  box-shadow: 0 0 45px #b47bd65c;
+}
+
+.final-photo {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #b99acb;
+  box-shadow: 0 0 25px #c58bff55;
+  margin: 15px auto 25px;
+}
+
+.photo-placeholder {
+  padding: 45px 15px;
+  border: 1px dashed #a783bc;
+  border-radius: 8px;
+  color: #c9afd7;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.final-quote {
+  font-size: 24px;
+  line-height: 1.55;
+  color: #f1e4f7;
+}
+
+.final-ending {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #e5c9f1;
+  margin-top: 25px;
+}
+
+/* МУЗЫКА */
 
 #musicPlayer {
   position: fixed;
@@ -344,15 +426,14 @@ body::before {
 }
 
 @media (max-width: 480px) {
-  .screen { padding: 35px 18px 85px; }
   .intro { font-size: 21px; }
   .note { padding: 24px 19px; font-size: 18px; }
+  .final-quote { font-size: 21px; }
 }
 </style>
 </head>
 
 <body>
-<main>
 
 <section class="screen active" id="welcome">
   <h1 class="brand">My Weakness</h1>
@@ -452,14 +533,62 @@ body::before {
     <div class="signature">Твой кот. 🖤</div>
   </div>
 
-  <button class="back" onclick="showScreen('surprise')">
-    Вернуться назад
+  <button class="main-button" onclick="showMissingMessage()">
+    ♡ Нажми, если скучаешь
+  </button>
+
+  <div class="secret-message" id="missingMessage">
+    Если ты сейчас скучаешь, знай: где-то есть человек,
+    который тоже очень скучает по тебе.
+    Я бы сейчас многое отдал за возможность обнять тебя.
+    Ты у меня самая любимая. 🖤
+  </div>
+
+  <button class="main-button" onclick="showScreen('final')">
+    Это ещё не всё… ✨
   </button>
 </section>
 
-</main>
+<section class="screen" id="final">
+  <div class="script">И напоследок…</div>
 
-<!-- МУЗЫКА -->
+  <div class="counter">
+    <span class="counter-number" id="daysTogether">39</span>
+    <span class="counter-label">Мы вместе уже…</span>
+    <span class="counter-date">С 16 ноября 2026 года 🖤</span>
+  </div>
+
+  <div class="final-card">
+    <div id="photoPlaceholder" class="photo-placeholder">
+      Здесь будет наша фотография ♡<br>
+      Скоро мы добавим её сюда.
+    </div>
+
+    <img
+      id="ourPhoto"
+      class="final-photo"
+      src="./our-photo.jpg"
+      alt="Наша фотография"
+      style="display:none"
+      onload="this.style.display='block';document.getElementById('photoPlaceholder').style.display='none'"
+      onerror="this.style.display='none'"
+    >
+
+    <div class="final-quote">
+      Из всех случайностей моей жизни ты —
+      самая любимая. И если бы мне пришлось выбирать снова,
+      я бы каждый раз выбирал тебя.
+    </div>
+
+    <div class="final-ending">
+      И это только начало нашей истории… ❤️
+    </div>
+  </div>
+
+  <button class="back" onclick="showScreen('letter')">
+    Вернуться к письму
+  </button>
+</section>
 
 <div id="musicPlayer">
   <button id="musicButton" onclick="toggleMusic()">
@@ -512,6 +641,29 @@ function openLetter() {
   }, 1450);
 }
 
+function showMissingMessage() {
+  const message = document.getElementById('missingMessage');
+  message.classList.toggle('visible');
+}
+
+function updateDaysTogether() {
+  // 16 ноября 2026 года
+  const startDate = new Date(2026, 10, 16);
+  const today = new Date();
+
+  startDate.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+
+  const difference = Math.floor(
+    (today.getTime() - startDate.getTime()) / 86400000
+  );
+
+  document.getElementById('daysTogether').textContent =
+    Math.max(0, difference);
+}
+
+updateDaysTogether();
+
 document.getElementById('password').addEventListener('keydown', event => {
   if (event.key === 'Enter') checkPassword();
 });
@@ -533,7 +685,8 @@ function toggleMusic() {
 }
 
 document.getElementById('ourMusic').addEventListener('ended', () => {
-  document.getElementById('musicButton').textContent = '♫ Включить нашу песню';
+  document.getElementById('musicButton').textContent =
+    '♫ Включить нашу песню';
 });
 </script>
 

@@ -39,9 +39,19 @@ input{background:#ffffff0b;border:1px solid #9d80ad;border-radius:25px;padding:1
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .env-back{position:absolute;inset:0;background:#44334f;border:1px solid #a88ab8;border-radius:5px;z-index:1}
 .env-paper{
- position:absolute;left:25px;right:25px;bottom:15px;height:135px;
- background:linear-gradient(#fffafc,#e9dced);border-radius:4px;z-index:2;
- box-shadow:0 0 22px #e6c8ff88;
+ position:absolute;
+ left:25px;
+ right:25px;
+ bottom:15px;
+ height:135px;
+ background:linear-gradient(145deg,#fffaff,#eadcf5,#d7c0e9);
+ border-radius:4px;
+ z-index:2;
+ box-shadow:0 0 25px #e6c8ff99,0 0 55px #c69bea66;
+ transition:box-shadow .8s ease;
+}
+.envelope.opening .env-paper{
+ box-shadow:0 0 45px #f4dcff,0 0 100px #c58bff;
 }
 .env-front{
  position:absolute;inset:0;background:linear-gradient(145deg,#70577f,#382942);
@@ -64,8 +74,9 @@ input{background:#ffffff0b;border:1px solid #9d80ad;border-radius:25px;padding:1
 .envelope.opening .env-paper{animation:paperFly 1.15s .25s ease forwards}
 .envelope.opening .env-seal{opacity:0;transition:opacity .3s}
 @keyframes paperFly{
- 0%{transform:translateY(0) scale(1);opacity:1}
- 100%{transform:translateY(-150px) scale(1.15);opacity:0}
+  0%{transform:translateY(0) scale(1);opacity:1}
+  65%{transform:translateY(-115px) scale(1.35);opacity:1}
+  100%{transform:translateY(-180px) scale(1.5);opacity:0}
 }
 @keyframes envelopeAway{
  0%{transform:translateY(0);opacity:1}
@@ -80,7 +91,7 @@ input{background:#ffffff0b;border:1px solid #9d80ad;border-radius:25px;padding:1
 .note h2{text-align:center;font-weight:400;font-size:32px;color:#e8d5f4;margin:0 0 24px}
 .note p{font-size:20px;line-height:1.65;color:#e6dce9;margin:0 0 17px}
 .signature{text-align:right!important;font-family:'Great Vibes',cursive;font-size:30px!important;color:#e5c9f3!important;margin-top:25px!important}
-#letter.active{animation:letterReveal 1.4s ease}
+#letter.active{animation:letterReveal 2s cubic-bezier(.16,1,.3,1) both}
 @keyframes letterReveal{
  from{opacity:0;transform:translateY(45px) scale(.94);filter:blur(5px)}
  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
